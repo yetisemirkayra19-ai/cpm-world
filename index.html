@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CPM WORLD</title>
+<meta name="theme-color" content="#090909">
+<title>CPM WORLD | Car Parking Multiplayer</title>
 
 <style>
 * {
@@ -12,6 +13,7 @@
   padding: 0;
   box-sizing: border-box;
   font-family: Arial, sans-serif;
+  scroll-behavior: smooth;
 }
 
 body {
@@ -20,104 +22,142 @@ body {
 }
 
 header {
-  background: #111;
+  background: #101010;
   padding: 22px;
   text-align: center;
-  border-bottom: 2px solid red;
+  border-bottom: 2px solid #ed1717;
 }
 
-header h1 {
-  color: #ff2020;
-  font-size: 30px;
-  letter-spacing: 3px;
+.logo {
+  font-size: 35px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  color: #ff2525;
 }
 
 header p {
-  color: #aaa;
+  color: #999;
   margin-top: 7px;
+  font-size: 12px;
+  letter-spacing: 2px;
 }
 
 nav {
+  background: #171717;
+  padding: 17px;
   display: flex;
   justify-content: center;
-  gap: 22px;
-  padding: 17px 8px;
-  background: #171717;
   flex-wrap: wrap;
+  gap: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 nav a {
   color: white;
   text-decoration: none;
   font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
 }
 
 nav a:hover {
-  color: red;
+  color: #ff2525;
 }
 
 .hero {
-  min-height: 340px;
+  min-height: 490px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 25px;
-  background: linear-gradient(135deg,#270000,#090909,#240000);
+  padding: 30px 20px;
+  background:
+  linear-gradient(90deg,rgba(0,0,0,.88),rgba(40,0,0,.55)),
+  url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85") center/cover;
 }
 
 .hero h2 {
-  font-size: 36px;
-  color: red;
-  margin-bottom: 15px;
+  font-size: clamp(38px,7vw,65px);
+  color: white;
+  text-shadow: 0 0 20px red;
+}
+
+.hero h2 span {
+  color: #ff2020;
 }
 
 .hero p {
+  margin-top: 15px;
   color: #ddd;
-  line-height: 1.6;
+  font-size: 17px;
 }
 
 .btn {
   display: inline-block;
-  background: red;
+  background: #e91919;
   color: white;
-  padding: 13px 25px;
-  margin-top: 23px;
-  border-radius: 7px;
+  padding: 14px 28px;
+  border-radius: 6px;
+  margin-top: 25px;
   text-decoration: none;
   font-weight: bold;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: white;
+  color: red;
+  transform: scale(1.05);
 }
 
 section {
-  padding: 35px 18px;
+  padding: 65px 7%;
 }
 
 .title {
   text-align: center;
-  color: red;
-  margin-bottom: 25px;
-  font-size: 25px;
+  font-size: 30px;
+  color: #ff2929;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 35px;
 }
 
 .cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 17px;
+  grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+  gap: 22px;
 }
 
 .card {
   background: #171717;
-  border: 1px solid #333;
-  padding: 24px;
+  border: 1px solid #303030;
   border-radius: 12px;
-  text-align: center;
+  overflow: hidden;
   transition: .3s;
 }
 
 .card:hover {
+  transform: translateY(-7px);
   border-color: red;
-  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  display: block;
+}
+
+.card-content {
+  padding: 20px;
 }
 
 .card h3 {
@@ -127,15 +167,107 @@ section {
 
 .card p {
   color: #bbb;
-  line-height: 1.5;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.tag {
+  display: inline-block;
+  background: #451010;
+  color: #ff6464;
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+
+.dark-section {
+  background: #111;
+}
+
+.feature {
+  background: linear-gradient(135deg,#280707,#151515);
+  border: 1px solid #4b1717;
+  padding: 35px;
+  border-radius: 12px;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.feature h3 {
+  color: #ff2929;
+  margin-bottom: 15px;
+}
+
+.feature p {
+  color: #ccc;
+}
+
+.news {
+  border-left: 3px solid red;
+  padding: 15px 20px;
+  background: #171717;
+  border-radius: 5px;
+  margin-bottom: 15px;
+}
+
+.news h3 {
+  color: white;
+  margin-bottom: 8px;
+}
+
+.news p {
+  color: #aaa;
+  line-height: 1.6;
+}
+
+.contact {
+  text-align: center;
+  background: linear-gradient(135deg,#300000,#111);
+  border-radius: 12px;
+  padding: 40px 20px;
+}
+
+.contact p {
+  color: #ccc;
+  margin-top: 12px;
+  line-height: 1.7;
 }
 
 footer {
-  background: #151515;
-  border-top: 1px solid red;
-  padding: 25px;
+  background: #080808;
+  border-top: 2px solid red;
+  padding: 30px 15px;
   text-align: center;
   color: #888;
+  line-height: 2;
+}
+
+footer strong {
+  color: red;
+}
+
+@media(max-width:600px) {
+  nav {
+    gap: 15px;
+    padding: 15px 8px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 390px;
+  }
+
+  section {
+    padding: 45px 18px;
+  }
+
+  .title {
+    font-size: 25px;
+  }
 }
 </style>
 </head>
@@ -143,62 +275,149 @@ footer {
 <body>
 
 <header>
-  <h1>CPM WORLD</h1>
+  <div class="logo">CPM WORLD</div>
   <p>CAR PARKING MULTIPLAYER COMMUNITY</p>
 </header>
 
 <nav>
-  <a href="#home">Ana Sayfa</a>
-  <a href="#arabalar">Arabalar</a>
-  <a href="#klanlar">Klanlar</a>
-  <a href="#hakkimizda">Hakkımızda</a>
+  <a href="#home">ANA SAYFA</a>
+  <a href="#arabalar">ARABALAR</a>
+  <a href="#modifiye">MODİFİYE</a>
+  <a href="#klanlar">KLANLAR</a>
+  <a href="#haberler">HABERLER</a>
+  <a href="#hesaplar">HESAPLAR</a>
+  <a href="#iletisim">İLETİŞİM</a>
 </nav>
 
 <div class="hero" id="home">
-  <h2>CPM WORLD</h2>
-  <p>Araba tutkunlarının buluşma noktası!</p>
-  <p>Modifiye • Yarış • Klan • Eğlence</p>
-  <a href="#arabalar" class="btn">KEŞFET</a>
+  <h2>WELCOME TO <span>CPM WORLD</span></h2>
+  <p>Car Parking Multiplayer tutkunlarının buluşma noktası!</p>
+  <p>Araba • Modifiye • Yarış • Klan • Topluluk</p>
+  <a href="#arabalar" class="btn">DÜNYAYI KEŞFET</a>
 </div>
 
 <section id="arabalar">
-  <h2 class="title">🚗 ARABA GALERİSİ</h2>
+  <h2 class="title">ARABA GALERİSİ</h2>
+  <p class="subtitle">CPM dünyasından otomobil tutkunlarına özel galeri.</p>
+
   <div class="cards">
+
     <div class="card">
-      <h3>TOFAŞ</h3>
-      <p>Efsane modifiyeler ve özel tasarımlar.</p>
+      <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="BMW otomobil">
+      <div class="card-content">
+        <span class="tag">SPORT</span>
+        <h3>BMW</h3>
+        <p>Sportif tasarım, güçlü görünüm ve özel modifiye fikirleri.</p>
+      </div>
     </div>
 
     <div class="card">
-      <h3>BMW</h3>
-      <p>Sportif araçlar ve özel jantlar.</p>
+      <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80" alt="Spor otomobil">
+      <div class="card-content">
+        <span class="tag">SUPERCAR</span>
+        <h3>SUPERCAR</h3>
+        <p>Hız ve tasarım tutkunları için özel otomobil galerisi.</p>
+      </div>
     </div>
 
     <div class="card">
-      <h3>DOĞAN</h3>
-      <p>Klasik araç tutkunlarına özel.</p>
+      <img src="https://images.unsplash.com/photo-1590362891991-f776e747a588?auto=format&fit=crop&w=800&q=80" alt="Klasik otomobil">
+      <div class="card-content">
+        <span class="tag">CLASSIC</span>
+        <h3>KLASİK ARAÇLAR</h3>
+        <p>Klasik otomobil sevenlere özel tasarım fikirleri.</p>
+      </div>
     </div>
+
+  </div>
+</section>
+
+<section class="dark-section" id="modifiye">
+  <h2 class="title">MODİFİYE DÜNYASI</h2>
+  <p class="subtitle">Aracını kendi tarzına göre tasarla!</p>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-content">
+        <h3>JANT TASARIMLARI</h3>
+        <p>Aracına uygun jant stillerini keşfet ve farklı tasarımlar dene.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <h3>BODY KİT</h3>
+        <p>Aracına sportif ve dikkat çekici bir görünüm kazandır.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-content">
+        <h3>RENK VE KAPLAMA</h3>
+        <p>Farklı renkler ve kaplamalarla kendi tarzını oluştur.</p>
+      </div>
+    </div>
+
   </div>
 </section>
 
 <section id="klanlar">
-  <h2 class="title">🏆 KLANLAR</h2>
-  <div class="card">
-    <h3>KLAN TANITIMLARI</h3>
-    <p>CPM klanlarını keşfet ve kendi ekibini tanıt!</p>
+  <h2 class="title">CPM KLANLARI</h2>
+  <p class="subtitle">Takımını tanıt, topluluğunu büyüt!</p>
+
+  <div class="feature">
+    <h3>KLAN TANITIM ALANI</h3>
+    <p>CPM klanlarının isimleri, logoları ve tanıtımları burada yer alabilir.</p>
+    <a href="#iletisim" class="btn">KLANINI TANIT</a>
   </div>
 </section>
 
-<section id="hakkimizda">
-  <h2 class="title">HAKKIMIZDA</h2>
-  <div class="card">
-    <p>CPM WORLD, Car Parking Multiplayer oyuncuları için hazırlanmış bağımsız bir hayran topluluğu sitesidir.</p>
+<section class="dark-section" id="haberler">
+  <h2 class="title">OYUN HABERLERİ</h2>
+  <p class="subtitle">CPM topluluğundan duyurular ve gelişmeler.</p>
+
+  <div class="news">
+    <h3>CPM WORLD YAYINDA!</h3>
+    <p>CPM World oyuncular için hazırlanan bağımsız topluluk sitesidir. Araba galerimizi keşfet!</p>
+  </div>
+
+  <div class="news">
+    <h3>MODİFİYE REHBERİ</h3>
+    <p>Yeni araç tasarımları ve modifiye fikirleri için galerimizi takip edebilirsin.</p>
+  </div>
+
+  <div class="news">
+    <h3>KLAN TANITIMLARI</h3>
+    <p>Klanını topluluğa tanıtmak için iletişim bölümünden bize ulaşabilirsin.</p>
+  </div>
+</section>
+
+<section id="hesaplar">
+  <h2 class="title">OYUNCU PROFİLLERİ</h2>
+  <p class="subtitle">CPM oyuncularının topluluk profilleri.</p>
+
+  <div class="feature">
+    <h3>OYUNCU TANITIM ALANI</h3>
+    <p>Oyuncu adları, oyun içi başarılar ve araç koleksiyonları burada tanıtılabilir.</p>
+    <p>Şifre veya özel hesap bilgilerini paylaşma.</p>
+  </div>
+</section>
+
+<section class="dark-section" id="iletisim">
+  <div class="contact">
+    <h2 class="title">BİZİMLE İLETİŞİME GEÇ</h2>
+    <p>Klanını, aracını veya CPM topluluğunu CPM World'de tanıtmak ister misin?</p>
+    <p>İletişim ve sosyal medya bağlantıları yakında burada!</p>
+      <a href="#home" class="btn">ANA SAYFAYA DÖN</a>
   </div>
 </section>
 
 <footer>
-  © 2026 CPM WORLD
-  <p>Bağımsız CPM hayran sitesi</p>
+  <strong>CPM WORLD</strong>
+  <p>Car Parking Multiplayer Bağımsız Hayran Topluluğu</p>
+  <p>© 2026 CPM WORLD - Tüm hakları saklıdır.</p>
+  <p>Bu site resmi oyun sitesi değildir.</p>
 </footer>
 
 </body>
